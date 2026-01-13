@@ -10,6 +10,7 @@
 
 * Lectures:
 * Labs:
+  * [Lab 00: Routing and Windows](https://github.com/kerryallen89/SYS-265-01/wiki/Lab-00-%7C-Routing-and-Windows)
 * Project Forks:
 
 ## Course Stuff:
