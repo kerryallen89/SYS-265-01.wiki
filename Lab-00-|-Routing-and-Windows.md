@@ -165,3 +165,55 @@ Should look like this when done 💯
 
 <img width="752" height="471" alt="image" src="https://github.com/user-attachments/assets/09653beb-0d2b-445b-a5b1-1258f7eae62a" />
 
+### Using Server Manager on Mgmt01, add Ad01 to the list of Managed Servers:
+
+> How to do that is [here:](https://learn.microsoft.com/en-us/windows-server/administration/server-manager/add-servers-to-server-manager)
+
+* `add server`
+
+<img width="347" height="229" alt="image" src="https://github.com/user-attachments/assets/9e0f4db9-3301-4e5d-bc53-f406dd40002d" />
+
+<img width="374" height="293" alt="image" src="https://github.com/user-attachments/assets/ca049410-ab9d-44a5-82f3-f8979044cb56" />
+
+### Creating named users:
+
+Using `Active Directory Users and Computers`, create the following named users:
+* `kerry.allen` (normal user)
+* `kerry.allen-adm` (named domain user)
+* Add your `-adm` account to the Domain Admins group
+
+`local user - kerry.allen`
+
+<img width="433" height="372" alt="image" src="https://github.com/user-attachments/assets/d09c5218-e8ac-4e8c-9986-6db23ce3a40e" />
+
+`domain admin - kerry.allen-adm`
+
+<img width="426" height="368" alt="image" src="https://github.com/user-attachments/assets/529ab165-4f83-413e-980c-3021d9a0aa43" />
+
+Click `Check Names`, and then it will then ask you to enter your login:
+
+<img width="506" height="416" alt="image" src="https://github.com/user-attachments/assets/b045475e-ba13-4bae-9536-acea3a9e98b6" />
+
+<img width="587" height="423" alt="image" src="https://github.com/user-attachments/assets/671c7c2d-aa44-4475-b3ac-9d30560a87f9" />
+
+<img width="459" height="246" alt="image" src="https://github.com/user-attachments/assets/f29d8152-fba4-4e7a-8a6b-8a6658039e1e" />
+
+### DNS + Reverse and PTR in MGMT01-kerry
+
+`DNS`
+
+Create a Reverse Lookup Zone for the 10.0.5 network
+
+Create an A record and PTR record for wks01-kerry
+
+* With 10.0.5.100
+
+Create an A record and PTR record for fw01-kerry
+
+* With 10.0.5.2
+
+Manually add the PTR records for ad01 and mgmt01:
+
+* This can be done by going into the Server Manager, and then going to `DNS` and then right-clicking on `AD01-kerry` and then clicking on `DNS Manager`.
+
+**Create a Reverse Lookup Zone for the 10.0.5 network**
