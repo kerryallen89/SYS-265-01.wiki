@@ -217,3 +217,51 @@ Manually add the PTR records for ad01 and mgmt01:
 * This can be done by going into the Server Manager, and then going to `DNS` and then right-clicking on `AD01-kerry` and then clicking on `DNS Manager`.
 
 **Create a Reverse Lookup Zone for the 10.0.5 network**
+
+<img width="341" height="306" alt="{D1F8008C-9F28-4BED-A36E-DCA89A81E3F9}" src="https://github.com/user-attachments/assets/af70317b-039b-4daa-9b40-f94b73add483" />
+
+<img width="499" height="390" alt="{7363E7D6-512B-4636-B540-ACDAAABBE50F}" src="https://github.com/user-attachments/assets/9c15547b-b7dc-4879-883f-ee3ba961b859" />
+
+<img width="500" height="392" alt="{C7E29A7A-8D4B-4DB9-AB81-FB7E43635997}" src="https://github.com/user-attachments/assets/33950607-e586-4b12-8e7f-821e463f2b32" />
+
+<img width="420" height="226" alt="{BA1CA897-793C-4FE3-AA3F-D1D9C2EEADF6}" src="https://github.com/user-attachments/assets/235b16fa-3588-4c57-9c52-e326568c466b" />
+
+**Create an A or AAAA record for wks01-kerry**
+
+<img width="622" height="378" alt="{A1265A4B-C8D6-4EBA-93A4-786C4A288318}" src="https://github.com/user-attachments/assets/db99b852-bde4-4bb8-982c-83e38cee42e6" />
+
+<img width="341" height="353" alt="{BFCCEC80-CC35-46DA-9501-0CA46DCE30DD}" src="https://github.com/user-attachments/assets/6c004ae1-d7a6-4a53-9d7f-cdff0fa487cf" />
+
+<img width="700" height="237" alt="{111F8A13-69C0-4EB4-BE66-E270805378AD}" src="https://github.com/user-attachments/assets/c4dd4032-8b2e-4c76-8325-b3d848a5242a" />
+
+**Create an A or AAAA record for fw01-kerry**
+
+IP Address is `10.0.5.2`
+
+<img width="742" height="281" alt="{81C8A72F-540B-4F29-B882-1EF58AD8F8AB}" src="https://github.com/user-attachments/assets/699fecf4-b0d5-4b7d-9de1-0678e6d7477d" />
+
+**Create a PTR record for ad01-kerry and mgmt01-kerry**
+
+For Ad01-kerry:
+
+* Hit OK
+
+<img width="397" height="452" alt="{E45566AD-C076-4C79-9727-B33502EA1904}" src="https://github.com/user-attachments/assets/99c3316d-1264-4306-99e5-6c740386a3a2" />
+
+For Mgmt01-kerry:
+
+* Hit OK
+
+<img width="398" height="452" alt="{11E4C27B-24C8-4642-9515-9A6126D50CA2}" src="https://github.com/user-attachments/assets/943958a5-81b4-4f60-a5d2-b527f35affd7" />
+
+**THE RESULTS, AYYY! Refresh for records to show up!** 💯
+
+<img width="753" height="367" alt="{BAF83CEE-6CB6-41DF-A541-FE3D2948A062}" src="https://github.com/user-attachments/assets/e7de9e13-d0d2-4f1d-a725-1b1406a4a530" />
+
+**On mgmt01, logout and then re-login as your kerry.allen-adm@kerry.local account.**
+
+* This is used to test if everything went well
+
+<img width="415" height="284" alt="{98B6FF7E-B0D1-4526-AA53-B2DAA3F59D98}" src="https://github.com/user-attachments/assets/6b1d4b3e-77bb-4527-b23c-e835ca60f068" />
+
+
