@@ -264,4 +264,38 @@ For Mgmt01-kerry:
 
 <img width="415" height="284" alt="{98B6FF7E-B0D1-4526-AA53-B2DAA3F59D98}" src="https://github.com/user-attachments/assets/6b1d4b3e-77bb-4527-b23c-e835ca60f068" />
 
+### Joining WKS01-kerry to Domain
 
+* Be in WKS01-kerry for it to work obv
+
+<img width="341" height="74" alt="image" src="https://github.com/user-attachments/assets/27d0341c-7eed-4e96-a3ad-9c35166ec35e" />
+
+<img width="233" height="45" alt="image" src="https://github.com/user-attachments/assets/207f5bdd-dfd1-4fad-9234-ed3a0f577f0c" />
+
+<img width="461" height="68" alt="image" src="https://github.com/user-attachments/assets/0009e62e-f36f-47f0-9d64-a9e2ab306d71" />
+
+<img width="779" height="300" alt="image" src="https://github.com/user-attachments/assets/c27b7df2-1f71-45d8-80eb-dc79598b7a60" />
+
+<img width="402" height="458" alt="image" src="https://github.com/user-attachments/assets/cc869da6-81d8-4029-98a4-012597977a7d" />
+
+<img width="405" height="458" alt="image" src="https://github.com/user-attachments/assets/5eb07639-a1ef-425c-8b86-deb382b79b8c" />
+
+
+### Troubleshooting
+
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/f43385f6-ea2c-4cb5-941b-e1899cad65d8" />
+
+* If this ever pops up for you, go into your Server Manager -> Click on **[your name].local** (Domain)
+
+<img width="615" height="226" alt="image" src="https://github.com/user-attachments/assets/e010f845-c475-44fb-acd2-440bbef94772" />
+
+* Then click **Change** 
+
+<img width="515" height="417" alt="image" src="https://github.com/user-attachments/assets/5a0192a9-3abd-475b-80c3-1f65cf6617f1" />
+
+* Rejoin **WORKGROUP** Workgroup
+  * This is the default workgroup you're in when you first get the mgmt01-xxxx box. 
+* Restart the Computer And Log In to your new xxx.xxx-adm acccount.
+  * It should now work!
+* Once back, **REJOIN YOUR xxxx.local DOMAIN**
+* You will then need to re-add your AD01-xxxx server in order to access DNS and AD DS services. This is you leaving your domain and then rejoining!
