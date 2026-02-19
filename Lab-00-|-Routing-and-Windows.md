@@ -280,6 +280,42 @@ For Mgmt01-kerry:
 
 <img width="405" height="458" alt="image" src="https://github.com/user-attachments/assets/5eb07639-a1ef-425c-8b86-deb382b79b8c" />
 
+<img width="456" height="292" alt="image" src="https://github.com/user-attachments/assets/50edbfa4-9574-4876-acd9-c90f1bed593b" />
+
+SHOULD WORK NOW! 
+
+### Deliverables
+
+`**Deliverable 1:  Invoke powershell on mgmt01 and query the active directory for your three Windows computers:**`
+
+<img width="1125" height="1043" alt="image" src="https://github.com/user-attachments/assets/507b5de5-a710-4019-b4d2-542c2286e470" />
+
+`**Deliverable 2:  Enumerate your two named Domain Users (adjust filter for your name)**`
+
+<img width="1131" height="806" alt="image" src="https://github.com/user-attachments/assets/6ba97917-8d67-4853-baf7-2c25f77ee895" />
+
+`**Deliverable 3:  Print your DNS Server address and DNS A Records.**`
+
+<img width="1301" height="334" alt="image" src="https://github.com/user-attachments/assets/3375f3ad-3113-4f6b-806c-304ca4e0a223" />
+
+<img width="1385" height="360" alt="image" src="https://github.com/user-attachments/assets/47c33dba-2847-45fa-85aa-4d2d22ee245b" />
+
+`**Deliverable 4:  Check the first 3 hops of your route.  Your network route should go through fw01's LAN interface(10.0.5.2) to the WAN default gateway 10.0.17.2 and then out through the CYBER.LOCAL default gateway on the 192.168.4.0/24 Network.  You can use the powershell or the traditional tracert method.  Provide a screenshot.**`
+
+<img width="1217" height="680" alt="image" src="https://github.com/user-attachments/assets/501da8e4-b0ad-4dc2-aa64-f72a1840a125" />
+
+`**Deliverable 5:  Deliverable 3 asked for A records.  Figure out how to enumerate all the PTR records.  Provide the command and the output PTR records.  Here's what the output should look like:**`
+
+<img width="1494" height="280" alt="image" src="https://github.com/user-attachments/assets/81c4a87e-90b4-4fee-ba43-7a39ed5c7767" />
+
+### **New Term 🤔**
+
+**Kerberos Authentication:** 
+* Essentially, it's an authentication protocol which is used to verify the identity of a user or a host. According to Fortinet, Kerberos is "a system or router that provides a gateway between users and the internet." So Kerberos acts as a sudo firewall when it comes to preventing cyber threat actors from entering private networks. 
+
+Source: https://www.fortinet.com/resources/cyberglossary/kerberos-authentication
+
+***
 
 ### Troubleshooting
 
@@ -299,3 +335,5 @@ For Mgmt01-kerry:
   * It should now work!
 * Once back, **REJOIN YOUR xxxx.local DOMAIN**
 * You will then need to re-add your AD01-xxxx server in order to access DNS and AD DS services. This is you leaving your domain and then rejoining!
+
+
