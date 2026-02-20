@@ -262,7 +262,7 @@ On web01, run [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) listeni
 
 **How I got this to work:**
 * Firstly, you have to have **BOTH** PuTTy Instances open (Web01-kerry and Nmon01-kerry)
-* Then, run the command `sudo tcpdump -i ens192 port 161 -c10 -AAA` in the web01-kerry terminal
+* Then, run the command `sudo tcpdump -i ens18 port 161 -c10 -AAA` in the web01-kerry terminal
 * After that, you run the command `snmpwalk -Os -c SYS265 -v2c Web01-kerry system` in the Nmon01-kerry PuTTy terminal
 
 Would look something like this 💯 
