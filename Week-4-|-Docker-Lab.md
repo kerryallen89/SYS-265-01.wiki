@@ -108,13 +108,200 @@
 
 * Install prereq packages that let apt use packages over HTTPS
 
-* Added GPG key for the official Docker repository to your system
+<img width="986" height="52" alt="image" src="https://github.com/user-attachments/assets/a13e14eb-8df5-4600-91a8-f282976e533c" />
+
+* Added GPG key for the official Docker repository to your system + create directory for keyrings
+
+<img width="1100" height="53" alt="image" src="https://github.com/user-attachments/assets/820916d9-1cbc-43f9-b692-00639ff41be0" />
 
 * Added the Docker repository to APT sources; this will also update our packages database with Docker packages from the newly added repo
 
-* Make sure you are about to install from Docker Repo! Do not install from default Ubuntu repo
+<img width="1012" height="72" alt="image" src="https://github.com/user-attachments/assets/a29dd934-e6f1-481c-915b-5507cad8dd38" />
+
+* Make sure you are about to install from Docker Repo!
+  * Run an update again just make sure with `sudo apt update`
+  * Installing Docker Engine, run `sudo apt install docker-ce docker-ce-cli containerd.io -y`
+
+<img width="801" height="99" alt="image" src="https://github.com/user-attachments/assets/97899849-0b46-44f6-8125-a2e30c211bef" />
 
 * Output should look like this! 
 
+<img width="1267" height="376" alt="image" src="https://github.com/user-attachments/assets/c91a440e-c3c1-4251-bf70-12134687a007" />
 
+* To show the current verison of docker to make sure everything is fine, run `docker info` or `docker version`:
+
+<img width="826" height="247" alt="image" src="https://github.com/user-attachments/assets/4816aa0b-0adb-4247-94c1-4e693f96dfd8" />
+
+* To add your user to the `docker` group run the following commands:
+  * This will allow the user to run docker commands without the need for `sudo`!
+
+<img width="828" height="69" alt="image" src="https://github.com/user-attachments/assets/c83aa621-39f5-4445-8e91-cbe6c64a5da1" />
+
+<img width="342" height="118" alt="image" src="https://github.com/user-attachments/assets/145ac356-caa4-46e1-a19b-dbdf8670037a" />
+
+### Using Docker!
+
+**Docker chains consist of the following:**
+
+````
+$ docker [option] [command] [arguments]
+````
+
+* To view all subcommands, run `docker`
+* To view options for a specific command, run `docker (docker-subcommand here) --help`
+* To view system-wide info about Docker, run `docker info`
+
+### Deliverable 2.  Confirm the Docker Service is running and provide a screenshot similar to the one below:
+
+<img width="1262" height="390" alt="image" src="https://github.com/user-attachments/assets/d67fd3ae-d942-477e-a2ac-e611a35f84f1" />
+
+### Deliverable 3.  Confirm that your sudo user can access and print out version information using a screenshot similar to the one below
+
+<img width="497" height="477" alt="image" src="https://github.com/user-attachments/assets/dbe214e3-5ae7-45cd-8fb4-d3e7237bd705" />
+
+***
+
+## `Docker Run Hello-World`
+
+### Deliverable 4.  After running the docker hello world application as your named user & providing a screenshot similar to the one below, explain what has happened? 
+
+<img width="650" height="387" alt="image" src="https://github.com/user-attachments/assets/deb9aa5b-ba9d-447c-bef5-79e2f4dcf21a" />
+
+***
+
+## `Install Docker-Compose`
+
+### Complete Step 1 in the following [instructions](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04) to install docker-compose.
+
+### How to Install Docker Compose
+
+* The following command will download Docker Compose
+
+<img width="1276" height="136" alt="image" src="https://github.com/user-attachments/assets/3b035315-20da-4d58-b6e2-080100787465" />
+
+* These commands will set the correct permissions to make the `docker-compose` command executable and to verify the installation:
+
+<img width="630" height="75" alt="image" src="https://github.com/user-attachments/assets/5a79786a-317a-4f43-9f1e-409de6f9b210" />
+
+### Deliverable 5.  Provide a screenshot similar to the one below that shows the docker-compose version.
+
+<img width="425" height="57" alt="image" src="https://github.com/user-attachments/assets/bc42dad6-5831-475f-a0f7-1516f5ced426" />
+
+***
+
+## `Hello SYS265`
+
+The following command pulls down an Arch Linux based [docker image](https://hub.docker.com/_/archlinux), invokes it in a container, and runs /bin/echo "HELLO SYS-265 SNOWY DAYS '' before deleting the container.
+
+### Deliverable 6.  Provide a screenshot similar to the one below showing your "Hello Message":
+
+<img width="757" height="182" alt="image" src="https://github.com/user-attachments/assets/92b39916-d920-45ad-b7da-455a45d433a0" />
+
+* You can list the downloaded images on docker01 via the following command.
+
+<img width="643" height="102" alt="image" src="https://github.com/user-attachments/assets/0611dfd5-6c0c-4e38-a173-dd6777cbe625" />
+
+*** 
+
+## `Docker Arch Linux Container`
+
+### The following commands will:
+1. Print out the current version of Ubuntu on docker01
+2. Print out the current version of docker01's linux kernel
+3. Invoke a container of the stored Ubuntu image as well as an interactive bash command prompt
+4. Print out the kernel being used by the Ubuntu container
+
+### Deliverable 7.  Provide a screenshot similar to the one below and an answer to the question:  Based upon the version of kernels you see displayed within and outside of the container, what do you think is going on?
+
+<img width="1134" height="158" alt="image" src="https://github.com/user-attachments/assets/3a63538e-459d-4d49-9dad-e5be9a204404" />
+
+***
+
+## `Docker Web Application`
+
+### The following command will pull down the image, application and dependencies associated with a simple python web application.
+
+<img width="643" height="262" alt="image" src="https://github.com/user-attachments/assets/506ea493-77db-4d93-be7d-197c26fb6d87" />
+
+### Deliverable 8.  Research the docker run command.  What does the -d and -P mean?
+
+* [Docker Container Run | Docker Docs](https://docs.docker.com/reference/cli/docker/container/run/)
+* The docker run command is used to run newly created container images, as well as run commands inside of them. `-d` is called "Detached" mode, where the container runs in the background and independently from the terminal session. `-P` is used to display all ports from the container to random ports on the host.
+
+***
+
+## `Docker Networking``
+
+### Take a look at your output, you should have a data element that looks similar to the one highlighted below, but likely not the same.
+
+<img width="1262" height="78" alt="image" src="https://github.com/user-attachments/assets/708ecb7d-9c8a-43a4-ac07-596d1a5a3448" />
+ 
+* We will call this “PortX” since we are rather creative.
+
+* Docker has configured packet forwarding on your base OS.  Traffic destined to host PortX/tcp will be sent to the containerized application listening on 80/tcp.  You will need to allow the port (32770/tcp in this case) that shows up in docker ps through your firewalld.
+
+### Some commands to help and find the port number
+* `docker ps` - used to list containers
+* `docker images` - list the images downloaded on docker
+
+<img width="1259" height="117" alt="image" src="https://github.com/user-attachments/assets/ccb474c9-6618-45c9-9e00-06d1db22c185" />
+
+* Including port 32768 as this was the one I saw was specified
+
+### Adding new ports through the firewall on PuTTy
+
+
+* [Resource to set UFW Policies on Ubuntu 24.04 Noble Numbat](https://www.cyberciti.biz/faq/how-to-set-up-ufw-firewall-on-ubuntu-24-04-lts-in-5-minutes/)
+* use `ufw enable` to open ufw since its disabled
+* run `sudo ufw allow` to allow the new port
+* run `sudo ufw status` to check the status of the new port
+* run `sudo ufw reload` to reload the ufw
+
+<img width="638" height="168" alt="image" src="https://github.com/user-attachments/assets/00e61311-50c9-447f-bf81-0287e56d62d3" />
+
+<img width="482" height="150" alt="image" src="https://github.com/user-attachments/assets/28452269-d063-4c3f-a83b-0efddbabb986" />
+
+<img width="372" height="60" alt="image" src="https://github.com/user-attachments/assets/3d849a16-93ae-4b29-a543-9a719e5d3121" />
+
+### Deliverable 9.  Screenshot showing a browsing session between mgmt01 and docker01 on the port shown in docker ps (you may have another port)
+
+<img width="406" height="345" alt="image" src="https://github.com/user-attachments/assets/27512cc2-85c6-4fb2-bc47-ad6b0ddf8392" />
+
+### Stop the testapp.
+
+* This is how you remove the containers!
+
+<img width="1136" height="121" alt="image" src="https://github.com/user-attachments/assets/df740e5f-d28b-4625-8399-4e54e3e5ea8d" />
+
+***
+
+## `Dockerized Wordpress`
+
+* In this example, we will use a docker compose file (docker-compose.yml) to identify the attributes of a wordpress installation to include the operating system, software and database dependencies. We will use docker-compose (as opposed to docker run) to bring up the container.
+
+* Parse instructions on [Quickstart: Compose and WordPress](https://github.com/docker/awesome-compose/tree/master/wordpress-mysql) to create and configure a new wordpress image.Tip: There are plenty of related sites to achieve this.
+
+* Tip:💣Typing a docker-compose.yml file by hand can be an exercise in frustration, if this is the first time you've attempted it.  The yml markup parsing is strictly enforced by docker-compose and is very easy to get wrong. Absolutely never use a tab.  Figure out how you can copy/paste into a file.
+
+### Get the file given in Parse Instructions on [Quickstart: Compose and WordPress](https://github.com/docker/awesome-compose/tree/master/wordpress-mysql)
+
+<img width="1261" height="197" alt="image" src="https://github.com/user-attachments/assets/fa911541-ee4e-4728-820b-0bc9899426f8" />
+
+### Start up docker-compose
+
+<img width="478" height="133" alt="image" src="https://github.com/user-attachments/assets/d2dce5e8-3453-4b22-b6b1-9d1bca5d9769" />
+
+### Check docker-compose images
+
+<img width="1265" height="89" alt="image" src="https://github.com/user-attachments/assets/382514f0-9d66-4daf-9968-0aed8a952215" />
+
+### Getting Into Wordpress 
+
+<img width="216" height="34" alt="image" src="https://github.com/user-attachments/assets/6b4ae22f-0d42-4f29-9d74-9ef112638665" />
+
+<img width="773" height="406" alt="image" src="https://github.com/user-attachments/assets/ed4adfcd-6360-4809-9baf-d4e7d1645864" />
+
+### Deliverable 10.  Provide a screenshot showing a completed Wordpress installation that contains reference to the course and your name.  You should be accessing it by hostname and not IP address.
+
+<img width="1281" height="859" alt="image" src="https://github.com/user-attachments/assets/869ab027-48b3-49da-b9c5-de93507d0278" />
 
