@@ -22,5 +22,25 @@ sudo apt-get install git
 
 * If you haven't done so already, create a directory structure within your local repository that is organized to capture your configuration information.
 
-<img width="371" height="196" alt="image" src="https://github.com/user-attachments/assets/ae3f8969-543e-4984-8d0f-4381712d546c" />
+<img width="336" height="193" alt="image" src="https://github.com/user-attachments/assets/98c2a9ea-1679-4c59-97f7-a2dea75ddfb1" />
+
+### Test Files I Created
+
+<img width="311" height="32" alt="image" src="https://github.com/user-attachments/assets/e56c8a98-5a51-4f2b-a29e-6db91a7dc6cd" />
+
+* Only information in here are small sentences I created for testing purposes, as I don't want to mess with my README.md as this is the structure of my Github Repo.
+
+### Add, Commit, and Push
+
+* 💡Replace the example username and email with your own.
+
+<img width="818" height="449" alt="image" src="https://github.com/user-attachments/assets/582e0535-934c-4a34-8d1d-769572594d8a" />
+
+***
+
+## HOW TO FIX `Git push` NOT WORKING!
+
+### We need to use personal access keys, as password access has been disabled.
+
+
 
