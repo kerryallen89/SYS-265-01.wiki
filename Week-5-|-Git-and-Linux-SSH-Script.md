@@ -232,3 +232,28 @@ sudo chmod 600 /home/sys265/.ssh/authorized_keys
 
 sudo chown -R sys265:sys265 /home/sys265/.ssh
 ````
+
+## `Deliverable 8.  Provide a screenshot, showing the passwordless login.`
+
+<img width="657" height="457" alt="{A4AF4D71-32A6-4DF4-B968-1E93D5DB5FC8}" src="https://github.com/user-attachments/assets/8aab597e-3973-4c58-94e8-00a7aa478162" />
+
+<img width="565" height="317" alt="{00438A3C-A16B-484C-81B9-2DFB7DF5CC3D}" src="https://github.com/user-attachments/assets/0b76273e-8e8d-498c-b0bd-e4e339693c0f" />
+
+## Modify your secure-ssh.sh script to do the following:
+
+### Using a passed parameter for username such as ./secure-ssh.sh testuser12, create a passwordless user such that the user with the associated private key on web01 can login without password
+
+Root should `not` be able to login (see the "PermitRootLogin setting in sshd_conf).  Note, docker01 is Ubuntu and this is already the case. For this lab, you get a pass on this.  Were this a CentOS/Rocky server, you would need to fix that.
+
+***
+
+## `Deliverable 9.  Cat the script syntax, show a test running of your script on docker01, and the passwordless ssh login from web01 (similar to above).`
+
+### `Syntax of Script`
+
+<img width="658" height="553" alt="{164F6EFE-37E4-411C-AD4D-E1BDC17640BB}" src="https://github.com/user-attachments/assets/8ad0bfc1-333a-4221-a0ff-d1fa78cc3cba" />
+
+### `Testing the Script + Passwordless login from Web01`
+
+<img width="677" height="748" alt="{98505DC1-7DB2-4DED-B4D8-5FD5D752D9BC}" src="https://github.com/user-attachments/assets/27bdbde4-291e-4452-9476-fb0be89f5036" />
+
