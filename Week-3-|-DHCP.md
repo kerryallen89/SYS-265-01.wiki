@@ -1,4 +1,4 @@
-# Week 3: DHCP
+# Week 3 - DHCP
 
 ### Installing DHCP tools to Windows AD Core
 
