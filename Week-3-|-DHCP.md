@@ -1,6 +1,6 @@
 # Week 3 - DHCP
 
-### Installing DHCP tools to Windows AD Core
+## Installing DHCP tools to Windows AD Core
 
 **Go to Server Manager on Mgmt01-kerry**
 
