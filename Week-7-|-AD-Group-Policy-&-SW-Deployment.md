@@ -1,6 +1,6 @@
 # Week 7 - AD Group Policy & SW Deployment
 
-## Objectives:
+## `Objectives:`
 
 * Setup GPO
 * Deploy Application
@@ -41,7 +41,7 @@ Get-ADOrganizationalUnit -Identity "OU=Test OU,DC=kerry,DC=local" | Set-ADObject
 
 ***
 
-## Deploying Software via GPO
+## `Deploying Software via GPO`
 
 One popular GPO feature is deploying software across an AD domain. On MGMT01, download the current Putty x64-bit Windows Installer Package.
 
