@@ -103,7 +103,7 @@ Next, create a Share on MGMT01 named ‘Software’ and place Putty’s .msi in 
 
 ***
 
-## `Deliverable 3: (Part 1) One screenshot of Event Viewer using the GUI displaying the only single System information event log from the source Application Management Group Policy which validates “The install of application PuTTY release 0.80 (64-bit) from policy Deploy SW succeeded” on WKS01.
+## `Deliverable 3: (Part 1) One screenshot of Event Viewer using the GUI displaying the only single System information event log from the source Application Management Group Policy which validates “The install of application PuTTY release 0.80 (64-bit) from policy Deploy SW succeeded” on WKS01.`
 
 **Event Viewer → Windows logs → System → Filter Current Log**
 
@@ -115,7 +115,7 @@ Next, create a Share on MGMT01 named ‘Software’ and place Putty’s .msi in 
 
 <img width="1062" height="666" alt="image" src="https://github.com/user-attachments/assets/575aa4ec-bbb0-4307-9945-d77f5cb67990" />
 
-## `Deliverable 3: (Part 2) One screenshot of Powershell displaying the only single System information event log from source Application Management Group Policy which validates “The install of application PuTTY release 0.80 (64-bit) from policy Deploy SW succeeded” on WKS01.
+## `Deliverable 3: (Part 2) One screenshot of Powershell displaying the only single System information event log from source Application Management Group Policy which validates “The install of application PuTTY release 0.80 (64-bit) from policy Deploy SW succeeded” on WKS01.`
 
 ````
 Get-EventLog -LogName System -InstanceId 302
