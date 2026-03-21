@@ -16,7 +16,7 @@
   * [Week 4 | Docker Lab](https://github.com/kerryallen89/SYS-265-01/wiki/Week-4-%7C-Docker-Lab)
   * [Week 5 | Git & Linux SSH Script Lab](https://github.com/kerryallen89/SYS-265-01/wiki/Week-5-%7C-Git-and-Linux-SSH-Script)
   * [Week 7 | AD Group Policy & SW Deployment](https://github.com/kerryallen89/SYS-265-01/wiki/Week-7-%7C-AD-Group-Policy-&-SW-Deployment)
-  * [Week 8 | Certificates & Certificate Authorities](https://github.com/kerryallen89/SYS-265-01/wiki/Week-8-%7C-Certs-&-Cert-Authorities)
+  * [Week 8 | Certificates & Certificate Authorities](https://github.com/kerryallen89/SYS-265-01/wiki/Week-8-%7C-Certificates-&-Certificate-Authorities)
 * Project Forks:
 
 ## Course Stuff:
