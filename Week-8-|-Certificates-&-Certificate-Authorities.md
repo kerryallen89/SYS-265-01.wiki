@@ -57,11 +57,11 @@ Since we’re making an Enterprise CA, best make certain -adm account is in the 
 
 <img width="983" height="534" alt="{07C13A3F-BF79-4DF0-B304-FD81CA9E5BE5}" src="https://github.com/user-attachments/assets/7f5a1f19-e49c-4c94-8d3e-509e5b373d78" />
 
-* ado1 > certification authority > kerry-ad01-kerry-ca > properties > certificate #0 > details > copy to file > DER encoded binary > name: ad01-kerry-cert
+* ad01 > certification authority > kerry-ad01-kerry-ca > properties > certificate #0 > details > copy to file > DER encoded binary > name: ad01-kerry-cert
 * new share for certs: File and Storage Services > Shares > start the New Share Wizard > SMB Share - Quick > Enter Name ("Certs")
-* move cert from Windows/system32 to \ad01\certs
+* move cert from Windows/system32 to \mgmt01\Certs
 
-<img width="841" height="236" alt="{C970B91F-2346-484A-9F92-4E50637E96A1}" src="https://github.com/user-attachments/assets/e5d5c646-21ac-4312-93fd-280891e6ae5d" />
+<img width="848" height="192" alt="{69DFD602-38E9-4DE8-AF11-A51F39E025B4}" src="https://github.com/user-attachments/assets/2f0ba2de-e3a1-44c4-b248-1b71b7073fe7" />
 
 *** 
 
@@ -83,15 +83,23 @@ This should also look familiar using the -adm account, selecting both the CA and
 
 * Configure Active Directory Certificate Services on the destination server > CA and CA Enrollment Web Service (do one and then the other if there's an error) > Enterprise CA > Sub CA > Create New Key > SHA512 4096 bits > leave name as is > request cert from parent CA (ad01)
 
-<img width="744" height="477" alt="{515A07AE-E72D-4C4D-ADED-12060D23BDB1}" src="https://github.com/user-attachments/assets/73a02c89-e032-4ae0-8d66-aac284bb4629" />
+<img width="764" height="517" alt="{6D817397-BD4A-43B4-9A05-4D6429FA60D2}" src="https://github.com/user-attachments/assets/9e430bef-79b6-4d8b-8433-29adaee6dfda" />
 
-<img width="744" height="417" alt="{046D842D-44D8-4476-8D46-0787DC5037A7}" src="https://github.com/user-attachments/assets/a78a3401-bc10-40cd-ab86-1d68533d5126" />
+<img width="758" height="452" alt="{A55F0639-350B-4E33-B7FF-39F111070810}" src="https://github.com/user-attachments/assets/c2aa1b5c-5229-44cb-9bb6-a144aac94721" />
+
+### Certificate Enrollment in Web Services Setup
+
+* CA Name (Target is MGMT01-xxxx) -> Windows Integrated Authentication -> Use Built-In Application Pool Identity -> Existing SSL Encryption (MGMT01-xxxx cert)
+
+<img width="759" height="446" alt="{078437BC-71E6-4852-8426-06DA3C29FF1B}" src="https://github.com/user-attachments/assets/bb3e33c3-e812-43f4-938b-3c168b34ff5a" />
+
+<img width="760" height="397" alt="{8F1CFABB-AE7A-4F4A-8D0C-62EC704ED7C9}" src="https://github.com/user-attachments/assets/92b50a21-a1e3-4566-8784-7a1e704fb163" />
 
 * view that this certificate was issued by ad01 by viewing it under kerry-ad01-kerry-ca issued certs
 
 ## `Deliverable 2. Screenshot of Sub-CA’s certificate.`
 
-<img width="752" height="532" alt="{72F2211D-661B-4EE2-A9E9-1AE16D63501B}" src="https://github.com/user-attachments/assets/0bc92a22-87e0-4931-aba8-bea261e2bdbd" />
+<img width="748" height="550" alt="{CC911C7A-29FD-44E9-AD7F-07F23B900686}" src="https://github.com/user-attachments/assets/576d95a4-e640-4a25-a231-cf7f7031740c" />
 
 ***
 
@@ -107,11 +115,71 @@ Instead of modifying an existing Cert Temp, you are going to duplicate one. Dupl
   * General tab > Name: Champ Lab User
   * Extensions tab > Edit > Add > Smart Card Logon
 
-<img width="939" height="719" alt="{B5DFA15F-605A-4678-B5A8-25A52AEF37BA}" src="https://github.com/user-attachments/assets/0bbbe96c-e67d-4096-b8d3-c97bfed083fd" />
+<img width="941" height="705" alt="{E7B94388-9E69-42B1-8C71-0BA319AF093F}" src="https://github.com/user-attachments/assets/8a015b07-a3d8-4e8d-b043-81b52e30e9bf" />
 
 * Subject Name tab > Remove "Include email name in subject name" and uncheck "email name"
 
 * Security tab > Authenticated users can read, enroll, and autoenroll
 
 * back to kerry-mgmt01-kerry-ca > Certificate Templates > New > Certificate Template to Issue > Champ Lab User
+
+<img width="619" height="392" alt="{370A9328-2E92-4C22-AF69-8921C514102B}" src="https://github.com/user-attachments/assets/32720022-86a4-405b-8d90-153d0f4b1b5d" />
+
+## `Group Policy for Auto Enrollment`
+
+The most effective way for auto enrollment is using our good friend, Group Policy. Create a new Group Policy named “Champ Lab Users” at the Domain level (affecting everyone and everything w/in the Domain). Navigate to user > policies > windows settings > security settings > public key policies to enable client auto enrollment and selecting every setting.
+
+* **Search & Open Group Policy Management Console > Forest: kerry.local > Domains > kerry.local > Create a GPO in this domain, and Link it Here > Name: Champ Lab Users**
+
+* **Click Champ Lab Users > Edit > User Configuration > Policies > Windows Settings > Security Settings > Public Key Policies > Certificate Services Client - Auto Enrollment > Select Enabled and All Boxes as shown below:**
+
+<img width="1095" height="624" alt="{3A7BE32E-99A7-4B2F-A4AB-AD909637F68F}" src="https://github.com/user-attachments/assets/4569a1bf-4766-4164-9ecc-7cd397c2f2e9" />
+
+* And now, the moment of truth … logon wks01 and running Powershell as Admin, trigger AD GPO updates via “gpupdate /force”.
+
+* First, display the results of the active group policies on wks to confirm the new GPO is applied.
+
+***
+
+## `Deliverable 3. Screenshot of successfully applied GPO via gpresult /r.`
+
+<img width="730" height="756" alt="{B48F47BF-4552-4E14-AFF2-4D4EA2A5D555}" src="https://github.com/user-attachments/assets/df4834a1-7ae3-4add-8700-4b9e5b960f19" />
+
+<img width="587" height="602" alt="{168ACCA6-5738-41BE-9B98-4C170F441814}" src="https://github.com/user-attachments/assets/66fc8719-9185-4403-928a-f46f1ade7e3c" />
+
+### Find the newly auto-enrolled cert by adding the Certificate Snap-in via Microsoft Management Console
+* Search "Run"
+* Enter "mmc"
+* File > Add/Remove Snap-ins
+* Choose Certificate Store > Current user
+* Expand the Certificates tree to view kerry-ad01-kerry-ca
+
+## `Deliverable 4. Screenshot of successfully applied custom cert template including Smart Card Logon issued to a domain user account via GPO.`
+
+<img width="1089" height="294" alt="{1C22043A-169A-47AB-AD83-BF26525A8973}" src="https://github.com/user-attachments/assets/7b477c63-0289-4705-abd3-9b117ac08741" />
+
+***
+
+## `Installing Windows Admin Center`
+
+While we might love our Server Management Console, there’s another alternative tool allowing host management, although this one relies upon web services allowing for greater flexibility.
+
+* visit: https://microsoft.com/en-us/evalcenter/download-windows-admin-center
+* Express Setup, Generate a self signed cert, Disable automatic updates, Install
+* visit: https://localhost/
+   * login: KERRY\kerry.allen-adm, password
+* Add > Servers > ad01-kerry
+* Add > Windows PCs > wks01-kerry
+
+### `Deliverable 5. Screenshot of the 3 Windows domain hosts.`
+
+<img width="896" height="325" alt="{23992029-6525-4887-9518-0C358A83549D}" src="https://github.com/user-attachments/assets/9ff223c3-0544-4ee2-92c6-92a22570e290" />
+
+### Extensions
+* Settings > Extensions > Active Directory > right click > Install
+* Settings > Extensions > DNS > right click > Install
+* Settings > Extensions > Installed Extensions > All Azure Extensions > right click > Uninstall
+* Settings > Extensions Installed Extensions > All Cluster Extensions > right click > Uninstall
+
+<img width="899" height="302" alt="{464FA317-FD80-4866-98EC-DBA02B46E54D}" src="https://github.com/user-attachments/assets/a60de01b-17c5-4390-b347-adcf6fac6b81" />
 
