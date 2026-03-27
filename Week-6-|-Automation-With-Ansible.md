@@ -480,7 +480,42 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 
 * Construct a new playbook within the roles directory called windows_software.yml.  This is a simple playbook that uses built-in ansible functionality as opposed to a downloaded role.  The list of tasks below will use a module called [win_chocolatey](https://chocolatey.org/) which is a package manager for Windows similar to apt-get or yum that is becoming more popular in enterprises.
 
+### Ansible Playbook:
 
+<img width="521" height="162" alt="image" src="https://github.com/user-attachments/assets/875bd617-f330-4faa-9b1d-0481e343d8eb" />
+
+* To install Chocolatey on MGMT01 and WKS01
+
+````
+Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+````
+* Run Ansible Playbook
+````
+cd .. (make sure in /ansible)
+ansible-playbook -i inventory.txt roles/windows_software.yml -u kerry.allen-adm@kerry.local --ask-pass
+````
+<img width="1004" height="262" alt="image" src="https://github.com/user-attachments/assets/f988fb7e-56ce-40c6-8921-d1a78c86b9c6" />
+
+<img width="745" height="311" alt="image" src="https://github.com/user-attachments/assets/e86392ae-3941-491e-b724-4ef0ffa2678b" />
+
+<img width="742" height="316" alt="image" src="https://github.com/user-attachments/assets/8877cfb4-25e8-43ac-99ee-f86a7c55616a" />
+
+***
+
+## `Add Notepad++ to wks1 and mgmt01`
+* Done without wks01 cause it didn't allow me to SSH to it
+
+### Windows_Software.yml
+
+<img width="675" height="211" alt="image" src="https://github.com/user-attachments/assets/332698f0-0692-452c-bc04-a428b2ded991" />
+
+### Re-running Playbook
+
+<img width="1002" height="237" alt="image" src="https://github.com/user-attachments/assets/96fba989-d317-4e59-aec7-876306500c2d" />
+
+### Notepad++ Installed
+
+<img width="638" height="310" alt="image" src="https://github.com/user-attachments/assets/c9d9a1a5-fecc-4cca-bdb3-4cc8e91ccaaf" />
 
 
 
